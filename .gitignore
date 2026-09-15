@@ -1,0 +1,20 @@
+# Operating System & File Explorer metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor / IDE artifacts
+.vscode/
+.idea/
+*.swp
+*~
+
+# CAD & Slicer temporary locks / backup cache
+*.tmp
+*.bak
+*.log
+*.bbl.json
+*.gcode
+*.autosave

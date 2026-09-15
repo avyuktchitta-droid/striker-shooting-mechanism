@@ -1,0 +1,8 @@
+﻿Item #,Part Name,Specification,Qty,Function in Mechanism
+1,Mild Steel Sheet,"3–4 mm thickness, 1 m²",1,Baseplate and structural bracketry
+2,M4 Fasteners,Socket Head Cap Screws + Nuts,8,Primary structural fastening
+3,M3 Fasteners,Socket Head Cap Screws + Nuts,4,Limit switch and fine component mounting
+4,DC Geared Motor,Johnson High-Torque Motor,1,Powers single-revolution rack retraction
+5,Elastic Bands,Heavy-duty rubber bands,1 Set,Potential energy storage ($E_p = \frac{1}{2} k \Delta x^2$)
+6,Limit Switch,KW11-style SPDT with straight lever,1,Cuts motor drive upon rack re-cocking
+7,Custom Printed Parts,Structural PLA / PETG,1 Set,"Slip gear, rack carrier, hook, and V-guide"
