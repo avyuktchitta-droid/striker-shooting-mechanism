@@ -1,6 +1,6 @@
 # Striker Robot: Zero-Lift Helical Slip-Gear Shooting Mechanism
 
-An elastically loaded, single-revolution mechanical launcher engineered for the **RoboManipal** Striker Robot in the **Technoxian RoboHockey Competition**. Designed to deliver an explosive horizontal impulse to sa tandard 1ockey pucks with zero vertical loft.
+An elastically loaded, single-revolution mechanical launcher engineered for the **RoboManipal** Striker Robot in the **Technoxian RoboHockey Competition**. Designed to deliver an explosive horizontal impulse to standard hockey pucks with zero vertical loft.
 
 <div align="center">
   <img src="media/shooting.gif" alt="Shooter Firing Loop" width="48%" />
@@ -9,7 +9,7 @@ An elastically loaded, single-revolution mechanical launcher engineered for the 
 
 ---
 
-## ️ Core Engineering Constraint: The "Wild Shooting" Rule
+## Core Engineering Constraint: The "Wild Shooting" Rule
 
 In RoboHockey rules, hitting a puck out of the playing perimeter constitutes a **Wild Shooting Penalty**, resulting in an automatic penalty goal awarded to the opposing team.
 
@@ -68,7 +68,7 @@ The shooting mechanism functions as an elastically loaded rack-and-pinion launch
 
 ---
 
-## Fbrication & Manufacturing Specifications
+## Fabrication & Manufacturing Specifications
 
 <div align="center">
   <img src="media/printed_rack.jpeg" alt="3D Printed PETG Rack" width="48%" />
@@ -79,9 +79,9 @@ The shooting mechanism functions as an elastically loaded rack-and-pinion launch
 
 | Component | File | Material | Infill | Pattern | Nozzle | Layer Height | Walls | Rationale |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Helical Sector Gear** | `gear.stl` | **PETG** | 40% | Gyroid | 0.4 mm | 0.24 mm | 6 loops | High shear resistance across teeth; prevents brittle failure under shock loading. |
-| **Linear Rack Carrier** | `rack.stl` | **PETG** | 40% | Gyroid | 0.4 mm | 0.24 mm | 6 loops | Absorbs cyclic deceleration shock when hitting the front travel stops. |
-| **Base Guide Frame** | `base.stl` | **PLA** | 40% | Gyroid | 0.4 mm | 0.24 mm | 4 loops | High tensile stiffness prevents carriage rail sagging under rubber band draw tension. |
+| **Helical Sector Gear** | [`gear.stl`](cad/stl/gear.stl) | **PETG** | 40% | Gyroid | 0.4 mm | 0.24 mm | 6 loops | High shear resistance across teeth; prevents brittle failure under shock loading. |
+| **Linear Rack Carrier** | [`rack.stl`](cad/stl/rack.stl) | **PETG** | 40% | Gyroid | 0.4 mm | 0.24 mm | 6 loops | Absorbs cyclic deceleration shock when hitting the front travel stops. |
+| **Base Guide Frame** | [`base.stl`](cad/stl/base.stl) | **PLA** | 40% | Gyroid | 0.4 mm | 0.24 mm | 4 loops | High tensile stiffness prevents carriage rail sagging under rubber band draw tension. |
 
 > **Slicing Directive:** Print the helical sector gear flat on its gear face to ensure continuous extrusion perimeters wrap around the gear tooth profiles, maximizing tooth shear strength.
 
@@ -94,7 +94,7 @@ The shooting mechanism functions as an elastically loaded rack-and-pinion launch
 
 * **Modular Fastened Assemblies:**
   * **Motor Mounting Plate:** Attached to the chassis baseplate using steel fasteners, allowing rapid motor replacement, servicing, and gearing revisions without cutting or re-welding structural members.
-  * **Rear Guardrails:** Mounted behind the main frame using removable fasteners. The modular design permits guardrail replacement and geometry changes while preventing puck from entering the bot.
+  * **Rear Guardrails:** Mounted behind the main frame using removable fasteners. The modular design permits guardrail replacement and geometry changes while preventing pucks from entering the bot.
 
 * **Tolerance Callouts:** A clearance gap of 0.5 mm – 1.0 mm was built into all laser-cut steel mating brackets to accommodate fabrication tolerances while maintaining smooth linear motion.
 
@@ -106,6 +106,8 @@ The shooting mechanism functions as an elastically loaded rack-and-pinion launch
 ---
 
 ## Bill of Materials (BOM)
+
+Full spreadsheet available in [`BOM.csv`](BOM.csv).
 
 | Item | Part Name | Material / Specification | Qty | Function |
 | :---: | :--- | :--- | :---: | :--- |
@@ -119,9 +121,9 @@ The shooting mechanism functions as an elastically loaded rack-and-pinion launch
 
 ---
 
-##  ontrol Logic
+## Control Logic
 
-The shooting cycle runs via an interrupt-driven control loop executed by the onboard ESP32:
+The shooting cycle runs via a limit-switch guarded control loop executed by the onboard ESP32 (see also [`src/shooter_logic.c`](src/shooter_logic.c)):
 
 ```c
 // ESP32 Limit-Switch Guarded Firing Loop
@@ -144,9 +146,9 @@ void trigger_shot(void) {
 
 <video src="media/mechanism_view.mp4" controls="controls" width="100%"></video>
 
-> *The demonstration shows the complete cycle: motor rotation under elastic draw tension, toothless slip-gear release, horizontal puck launch, and automatic limit-switch motor cutoff.*
+> *The demonstration shows the complete cycle: motor rotation under elastic draw tension, toothless slip-gear release, horizontal puck launch, and automatic limit-switch motor cutoff.* ([Watch `mechanism_view.mp4`](media/mechanism_view.mp4))
 
--
+---
 
 ## Repository Structure
 
@@ -154,7 +156,7 @@ void trigger_shot(void) {
 ├── README.md
 ├── BOM.csv
 ├── .gitignore
-├── src/
+├── cad/
 │   ├── step/
 │   │   ├── frame.step
 │   │   ├── guard_rail.step
@@ -164,6 +166,8 @@ void trigger_shot(void) {
 │       ├── base.stl
 │       ├── gear.stl
 │       └── rack.stl
+├── src/
+│   └── shooter_logic.c
 └── media/
     ├── bot_assembly.jpeg
     ├── frame_shooter.png
